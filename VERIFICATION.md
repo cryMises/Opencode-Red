@@ -23,12 +23,12 @@ Scope: ten `SKILL.md` files under `skills/`, compared against `_originals/`.
 | offensive-sqli | 391 | 12 | valid | present | balanced | PASS |
 | offensive-rce | 582 | 10 | valid | present | balanced | PASS |
 | offensive-api-security | 430 | 15 | valid | present | balanced | PASS |
-| offensive-waf-bypass | 450 | 13 | valid | present | balanced | PASS |
-| offensive-ssrf | 460 | 10 | valid | present | balanced | PASS |
+| offensive-waf-bypass | 469 | 14 | valid | present | balanced | PASS |
+| offensive-ssrf | 473 | 11 | valid | present | balanced | PASS |
 | offensive-business-logic | 293 | 13 | valid | present | balanced | PASS |
 | offensive-ssti | 420 | 10 | valid | present | balanced | PASS |
 | offensive-reporting | 381 | 20 | valid | present | balanced | PASS |
-| offensive-fast-checking | 443 | 16 | valid | present | balanced | PASS |
+| offensive-fast-checking | 465 | 17 | valid | present | balanced | PASS |
 
 Cross-file duplicate long lines: 0.
 

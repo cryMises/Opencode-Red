@@ -13,6 +13,19 @@ that limit blast radius, and how to detect and respond when a control fails. It
 is written for people who build, review, and operate services that fetch URLs on
 a user's behalf.
 
+## How to Use This Skill
+
+1. Start with **Authorization and Scope**; do not proceed until approval, scope, and
+   stop conditions are recorded.
+2. Use the sections as a checklist for the fetchers in the system under review, skipping
+   only what genuinely does not apply.
+3. Record evidence for each conclusion — configuration, request ID, log line, or code
+   reference — and distinguish verified facts from assumptions.
+4. When a control is missing, describe the gap and the fix; do not demonstrate impact
+   with internal scanning or metadata retrieval.
+5. Close with the remediation checklist and hand off owners, priorities, and retest
+   criteria.
+
 ## Authorization and Scope
 
 - Use this material only on systems you own or are explicitly authorized in

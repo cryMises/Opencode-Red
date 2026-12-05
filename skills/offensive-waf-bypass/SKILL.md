@@ -15,6 +15,19 @@ attacks reaching an application, buys time to patch, and produces useful logs. I
 not make insecure code safe, and it cannot compensate for missing authorization,
 input handling, or origin hardening. Treat it as defense in depth, not as a fix.
 
+## How to Use This Skill
+
+1. Start with **Authorization and Scope**; do not proceed until approval, scope, and
+   stop conditions are recorded.
+2. Use the sections as a checklist for the WAF deployment and the applications it
+   protects, skipping only what genuinely does not apply.
+3. Record evidence for each conclusion — configuration, rule ID, request ID, or log
+   line — and distinguish verified facts from assumptions.
+4. When a control is missing, describe the gap and the fix; verify with benign canaries,
+   not exploit traffic.
+5. Close with the remediation checklist and hand off owners, priorities, and retest
+   criteria.
+
 ## Authorization and Scope
 
 - Only configure, test, or tune a WAF on applications and infrastructure you own or
@@ -253,6 +266,12 @@ with the expected action, and that the normal request produced no hit.
 - Do not attempt to defeat the WAF's detection as part of a test; if a rule appears to
   miss, record it and fix the rule, rather than crafting inputs to slip past it.
 - Keep a test suite of these canaries and run it in CI after rule changes.
+
+For regression and performance testing, established open-source frameworks include the
+OWASP Core Rule Set's **Framework for Testing WAFs (FTW)**, **GoTestWAF**, and
+**WAFBench**. Run them only against WAF deployments you own, with a staging
+configuration and synthetic traffic. They verify rule behavior, coverage, and
+performance; they are not for discovering bypasses.
 
 ## Tuning False Positives
 

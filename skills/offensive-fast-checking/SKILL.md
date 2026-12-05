@@ -15,6 +15,19 @@ Each item follows the same pattern: **verify the control**, **confirm the expect
 behavior**, **record the evidence**. Where a control is missing, capture the
 concrete gap and its owner rather than demonstrating impact through an exploit.
 
+## How to Use This Skill
+
+1. Start with **Authorization and Scope**; do not proceed until approval, scope, and
+   stop conditions are recorded.
+2. Use the sections as a checklist for the system under review, skipping only what
+   genuinely does not apply within the time box.
+3. Record evidence for each conclusion — configuration, request ID, log line, or code
+   reference — and distinguish verified facts from assumptions.
+4. When a control is missing, describe the gap and the fix; do not demonstrate impact
+   with exploit traffic.
+5. Close with the triage and reporting section, and hand off owners, priorities, and
+   retest criteria.
+
 ## 1. Authorization and Scope
 
 Nothing in this skill is safe to run without written approval and a bounded scope.
@@ -322,6 +335,15 @@ Confirm the mitigation at each sink.
 - [ ] Confirm **secrets** live in a managed secret store, not in environment
       variables, images, or repositories.
 - [ ] Confirm **dangling DNS** records do not point at unclaimed cloud resources.
+- [ ] Confirm **shared-infrastructure segregation**: tenants cannot reach each
+      other's data, processes, or network namespaces on shared hosting or
+      multi-tenant platforms.
+- [ ] Confirm **virtual-host configuration** does not expose default sites,
+      directory listings, or cross-tenant content.
+- [ ] Confirm **default and vendor accounts** are disabled or have unique
+      credentials.
+- [ ] Confirm **web servers, runtimes, and frameworks** are on supported versions
+      with a documented patch cadence.
 
 ### Containers and Kubernetes
 
