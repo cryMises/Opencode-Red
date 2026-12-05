@@ -39,7 +39,7 @@ Scope: ten `SKILL.md` files under `skills/`, the repository `README.md`, and
 
 - 10/10 pass the structural audit; README passes.
 - Cross-file duplicate long lines: 0.
-- Total body size dropped from 4,196 lines at the previous revision to 1,414.
+- Total body size dropped from 4,196 lines at the previous revision to 1,314.
 
 ## Content scan
 
