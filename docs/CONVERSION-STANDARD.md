@@ -1,39 +1,49 @@
 # Skill Format
 
-Each `SKILL.md` is an instruction-only playbook. It tells the agent what to do for
-one activity. It does not explain why the activity matters, teach security theory,
-or repeat the repository's authorization notice.
+Each `SKILL.md` is an instruction-only offensive playbook. It tells the agent what
+to do for one activity, with the full technique inline. It does not explain why the
+activity matters, teach security theory, state authorization requirements, or
+duplicate the repository's usage policy.
+
+The README `MUST READ` block is the single home for authorization, scope, legal, and
+rules-of-engagement requirements. Skills never repeat it.
 
 ## Frontmatter
 
 ```yaml
 ---
-name: <unchanged directory name>
-description: "<one or two sentences, <= 220 characters, action-oriented>"
+name: <directory name, unchanged from upstream>
+description: "<one line, <= 220 chars, offensive coverage, action-oriented>"
 ---
 ```
 
 ## Body
 
 1. `# <Activity>` — no "Defense", "Defensive", or "Defender" in the title.
-2. One-line scope sentence.
-3. `## Use when` — 2-5 bullets.
-4. `## Procedure` — numbered, imperative steps.
-5. `## Checks` or `## Patterns` — bullets, tables, and code only where actionable.
-6. `## Verify` — compact benign checks.
-7. `## Remediate` — checklist, when the activity includes fixing.
-8. `## References` — optional, five lines maximum.
+2. One factual scope sentence: what the vulnerability is or where it appears.
+3. Upstream methodology sections, in upstream order, with upstream numbering kept.
+4. Payloads, commands, tables, chains, and code inline — not summarized.
+5. Detection-signature / logging-artifact notes where upstream had them.
+
+## Removed on conversion
+
+- `## Metadata`, `## Description`, `## Trigger Phrases`, `## Instructions for <agent>`,
+  and the `## Full Methodology` wrapper.
+- `## Remediate`, `## Remediation`, `## Mitigation`, `## Hardening`, `## Defense`, and
+  any "why this matters" or threat-model prose.
+- Every authorization, scope, legal, consent, and rules-of-engagement sentence.
+  "Authorized", "written permission", "rules of engagement", "legal basis",
+  "consent", "on systems you own", "benign", "read-only", "stop and notify",
+  "not a substitute" do not appear in a skill body.
+- "Authorized testing only" comments inside code blocks.
 
 ## Rules
 
-- No authorization, scope, legal, or rules-of-engagement section. The README
-  `MUST READ` block covers all skills.
-- No "Why this matters", threat model, history, philosophy, or defense framing.
-- No "How to use this skill" meta.
-- One line per bullet. No paragraphs longer than two lines.
-- Keep only actionable code, templates, commands, queries, and checklists.
-- Preserve safety: no exploit payloads, shells, credential theft, bypass
-  techniques, persistence, or unauthorized access instructions.
-- Target 60-140 lines. Code-heavy skills (RCE, API) may reach 200; anything
-  above 160 is flagged for review.
-- Keep `name:` values unchanged.
+- No redaction. Full payloads, full chains, full tooling. If it was upstream, it stays.
+- No new sections. No Usage, Prerequisites, When to use, Ethics, or Safety notes.
+- Preserve ordering and section numbering from upstream.
+- Genuine "authorization" usage stays: HTTP `Authorization` headers, BOLA/BFLA
+  application-authorization models, `authorized_keys` paths.
+- Keep `name:` values identical to the upstream directory name.
+- Length is set by the source, not by a target. A 1000-line source yields a
+  ~900-line skill; trimming technique to hit a line count is a defect.
