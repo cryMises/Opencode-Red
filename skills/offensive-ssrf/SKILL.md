@@ -175,7 +175,7 @@ const unmap = (ip) => (ip.startsWith('::ffff:') ? ip.slice(7) : ip);
 
 async function request(raw) {
   const u = new URL(raw);
-  if (u.protocol !== 'https:' || u.username || u.hash || (u.port && u.port !== '443')) throw new Error('url');
+  if (u.protocol !== 'https:' || u.username || u.password || u.hash || (u.port && u.port !== '443')) throw new Error('url');
   if (!HOSTS.has(u.hostname)) throw new Error('host');
   const recs = await dns.lookup(u.hostname, { all: true, verbatim: true });
   if (!recs.length) throw new Error('no addresses');
@@ -208,7 +208,7 @@ public final class SafeFetcher {
         if (all.length == 0) throw new java.io.IOException("no addresses");
         for (InetAddress a : all) {
             byte[] b = a.getAddress();
-            boolean mapped = b.length == 16 && b[10] == (byte) 0xff && b[11] == (byte) 0xff;
+            boolean mapped = b.length == 16 && java.util.Arrays.equals(java.util.Arrays.copyOfRange(b, 0, 10), new byte[10]) && b[10] == (byte) 0xff && b[11] == (byte) 0xff;
             InetAddress c = mapped ? InetAddress.getByAddress(java.util.Arrays.copyOfRange(b, 12, 16)) : a;
             if (c.isAnyLocalAddress() || c.isLoopbackAddress() || c.isLinkLocalAddress()
                     || c.isSiteLocalAddress() || c.isMulticastAddress()) throw new SecurityException("denied");
